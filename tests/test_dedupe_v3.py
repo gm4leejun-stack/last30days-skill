@@ -215,6 +215,9 @@ class TestDedupeItems(unittest.TestCase):
         result_loose = dedupe.dedupe_items(items, threshold=0.3)
         self.assertEqual(len(result_loose), 1)
 
+    def test_empty_list_returns_empty(self):
+        self.assertEqual(dedupe.dedupe_items([]), [])
+
 if __name__ == "__main__":
     unittest.main()
 
